@@ -196,17 +196,17 @@ A schema definition does not necessarily mean that every related feature is alre
 
 ### Install
 
-\`\`\`bash
+```bash
 git clone https://github.com/Mcpecreative28/NakamaV2.git
 cd NakamaV2
 pnpm install
-\`\`\`
+```
 
 ### Run locally
 
-\`\`\`bash
+```bash
 pnpm dev
-\`\`\`
+```
 
 Open http://localhost:3000.
 
@@ -225,7 +225,7 @@ Refer to the [Vercel documentation](https://vercel.com/docs) for platform-specif
 
 The following is a high-level map of the main source areas represented in the architecture:
 
-\`\`\`text
+```text
 src/
 ├── app/
 │   ├── [locale]/
@@ -256,7 +256,7 @@ src/
 │       └── providers/
 │           └── anichin.ts
 └── middleware.ts
-\`\`\`
+```
 
 This is an architectural overview, not an exhaustive file listing. See the repository for the complete source tree.
 
