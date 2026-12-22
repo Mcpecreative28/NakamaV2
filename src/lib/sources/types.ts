@@ -1,42 +1,78 @@
-export type SourceKind = "video" | "comic";
+export type MediaKind = "video" | "comic";
 export type Lang = "id" | "en" | "ja" | "zh";
 
-export interface SearchHit {
+export type SourceId =
+  | "otakudesu"
+  | "samehadaku"
+  | "anichin"
+  | "komikcast"
+  | "komiku"
+  | "shinigami"
+  | "voratoon";
+
+export interface LiveSearchItem {
+  source: SourceId;
+  sourceLabel?: string;
   id: string;
+  url: string;
   title: string;
   cover?: string;
-  url: string;
+  type?: string;
+  year?: number;
+  score?: number;
 }
 
-export interface ChapterRef {
-  id: string;
+export interface LiveEpisode {
   number: number;
   title: string;
-  url?: string;
-}
-
-export interface StreamSource {
   url: string;
-  quality: string;
-  headers?: Record<string, string>;
+  date?: string;
 }
 
-export interface TitleDetail {
+export interface LiveTitleDetail {
+  source: SourceId;
+  sourceLabel?: string;
   id: string;
+  url: string;
   title: string;
   synopsis?: string;
   cover?: string;
-  chapters: ChapterRef[];
+  status?: string;
+  score?: number;
+  genres?: string[];
+  year?: number;
+  episodes: LiveEpisode[];
+  meta?: Record<string, string>;
+}
+
+export interface LiveStream {
+  url: string;
+  quality: string;
+  provider?: string;
+  headers?: Record<string, string>;
+}
+
+export interface LivePage {
+  index: number;
+  url: string;
 }
 
 export interface SourceAdapter {
-  readonly id: string;
-  readonly kind: SourceKind;
-  readonly languages: Lang[];
-  readonly baseUrl: string;
-  search(q: string, page: number): Promise<SearchHit[]>;
-  getTitle(externalId: string): Promise<TitleDetail>;
-  getChapters(externalId: string): Promise<ChapterRef[]>;
-  resolveStream?(ref: ChapterRef): Promise<StreamSource[]>;
-  resolvePages?(ref: ChapterRef): Promise<string[]>;
+  readonly id: SourceId;
+  readonly name: string;
+  readonly kind: MediaKind;
+  readonly baseUrls: string[];
+  search(query: string): Promise<LiveSearchItem[]>;
+  latest(page: number): Promise<LiveSearchItem[]>;
+  getDetail(idOrUrl: string): Promise<LiveTitleDetail>;
+  resolveStream?(episodeUrl: string): Promise<LiveStream[]>;
+  resolvePages?(chapterUrl: string): Promise<LivePage[]>;
+}
+
+export interface SourceServer {
+  id: SourceId;
+  name: string;
+  label: string;
+  kind: MediaKind;
+  baseUrls: string[];
 }
