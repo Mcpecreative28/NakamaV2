@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #0b0a10;
+  --color-surface: #121018;
+  --color-elevated: #1a1724;
+  --color-border: #262233;
+  --color-primary: #ededf2;
+  --color-muted: #8f8aa0;
+  --color-accent: #8b5cf6;
+  --color-accent-hover: #a78bfa;
+  --color-sakura: #f9a8d4;
+  --color-gold: #f5a524;
+  --color-success: #30a46c;
+  --color-danger: #e5484d;
+  --radius-card: 10px;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body { background: var(--color-base); color: var(--color-primary); }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 40%, transparent); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-primary transition-colors hover:bg-elevated; }
+  .chip { @apply inline-flex items-center rounded-full border border-border px-3 py-1 text-xs text-muted transition-colors hover:text-primary aria-pressed:border-accent aria-pressed:bg-accent/15 aria-pressed:text-accent; }
+  .card { @apply rounded-card border border-border bg-surface; }
+  .field { @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none; }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
