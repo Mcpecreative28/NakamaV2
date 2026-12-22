@@ -20,3 +20,5 @@ Build ini adalah irisan produk yang langsung bisa di-deploy ke Vercel:
 ```bash
 pnpm install
 pnpm dev
+
+[![Architecture diagram of mcpecreative28/nakamav2](https://gitdiagram.com/mcpecreative28/nakamav2/diagram.png)](https://gitdiagram.com/mcpecreative28/nakamav2?utm_source=readme&utm_medium=picture)
