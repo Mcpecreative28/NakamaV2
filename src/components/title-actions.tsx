@@ -6,7 +6,7 @@ import { useI18n } from "@/components/locale-provider";
 import { getBookmarks, toggleBookmark } from "@/lib/local";
 
 export function TitleActions({ slug, title }: { slug: string; title: string }) {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -37,7 +37,7 @@ export function TitleActions({ slug, title }: { slug: string; title: string }) {
         <Share2 size={16} />
         <span className="hidden sm:inline">{copied ? dict.common.copied : dict.common.share}</span>
       </button>
-      <a href={reportHref} className="btn-secondary" aria-label={dict.common.report}>
+      <a href={reportHref} className="btn-secondary" aria-label={locale === "en" ? "Report" : "Laporkan"}>
         <Flag size={16} />
       </a>
     </div>
